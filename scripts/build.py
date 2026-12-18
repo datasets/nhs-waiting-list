@@ -3,7 +3,7 @@
 Uses the columns "with estimates for missing data" (NHS England's headline
 figures, which fill in trusts that did not report).
 """
-import csv, datetime, glob, os
+import csv, datetime, glob, os, re
 import openpyxl
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -33,11 +33,20 @@ def num(v, nd=None):
     return ""
 
 
+def month_of(v):
+    """The month cell: a date, or text such as "* Feb-24" where a footnote marks it."""
+    if isinstance(v, datetime.datetime):
+        return v.date().replace(day=1)
+    m = re.fullmatch(r"\*?\s*([A-Z][a-z]{2})-(\d\d)", str(v or "").strip())
+    return datetime.datetime.strptime(f"{m.group(1)} 20{m.group(2)}", "%b %Y").date() if m else None
+
+
 out = []
 for r in rows[h + 1:]:
-    if not isinstance(r[2], datetime.datetime) or not isinstance(r[22], (int, float)):
+    month = month_of(r[2])
+    if month is None or not isinstance(r[22], (int, float)):
         continue
-    rec = [r[2].date().isoformat()]
+    rec = [month.isoformat()]
     for name, i in COLS:
         v = r[i]
         if name in ("median_wait_weeks", "p92_wait_weeks"):
@@ -49,6 +58,10 @@ for r in rows[h + 1:]:
         else:
             rec.append(str(int(round(v))) if isinstance(v, (int, float)) else "")
     out.append(rec)
+# every month present, in order
+for a, b in zip(out, out[1:]):
+    y, m = map(int, a[0][:7].split("-"))
+    assert b[0] == f"{y + m // 12}-{m % 12 + 1:02d}-01", (a[0], b[0])
 with open(os.path.join(D, "waiting-list.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["date"] + [n for n, _ in COLS])

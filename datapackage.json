@@ -1,7 +1,7 @@
 {
   "name": "nhs-waiting-list",
   "title": "NHS England Hospital Waiting List, Monthly Since 2007",
-  "description": "England's hospital waiting list was 7.4 million in October 2026, three times its low of 2.3 million in January 2010 and only a little below its September 2023 peak of 7.8 million. Monthly referral-to-treatment waiting list since August 2007, with waiting times, long waits and the share seen within 18 weeks, from NHS England. Updated monthly.",
+  "description": "England's hospital waiting list was 7.4 million in October 2026, three times its low of 2.3 million in January 2010 and only a little below its September 2023 peak of 7.8 million. Monthly referral-to-treatment waiting list since August 2007, with waiting times, long waits and the share waiting 18 weeks or less, from NHS England. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -72,12 +72,12 @@
           {
             "name": "median_wait_weeks",
             "type": "number",
-            "description": "Median time waited so far, in weeks."
+            "description": "Median time waited so far, in weeks, from data without estimates for missing trusts."
           },
           {
             "name": "p92_wait_weeks",
             "type": "number",
-            "description": "92nd percentile of time waited, in weeks (blank until February 2008, when NHS England gives only \"52+\")."
+            "description": "92nd percentile of time waited, in weeks, from data without estimates for missing trusts (blank to February 2008 and in February-March 2021, where NHS England gives only \"52+\")."
           },
           {
             "name": "within_18_weeks",
@@ -87,7 +87,7 @@
           {
             "name": "share_within_18_weeks",
             "type": "number",
-            "description": "Share of pathways waiting 18 weeks or less (0 to 1); the NHS constitution standard is 92% (with NHS England's estimates for trusts that did not report)."
+            "description": "Share of pathways waiting 18 weeks or less (0 to 1); the NHS constitution standard, from April 2012, is 92% (with NHS England's estimates for trusts that did not report)."
           },
           {
             "name": "over_18_weeks",
@@ -117,7 +117,7 @@
           {
             "name": "unique_patients_estimate",
             "type": "integer",
-            "description": "NHS England's estimate of the number of different people waiting (some people wait on more than one pathway), from the Waiting List Minimum Dataset, from September 2021."
+            "description": "NHS England's estimate of the number of different people waiting (some people wait on more than one pathway): the waiting list times the ratio of people to pathways in the weekly Waiting List Minimum Dataset, from September 2021."
           },
           {
             "name": "new_pathways",

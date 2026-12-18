@@ -1,9 +1,9 @@
-How long is the NHS waiting list in England, and is it coming down? This dataset gives NHS England's referral-to-treatment waiting list for every month since August 2007, with median and long waits, the share of patients seen within 18 weeks, and how many pathways start and finish each month. It is updated monthly.
+How long is the NHS waiting list in England, and is it coming down? This dataset gives NHS England's referral-to-treatment waiting list for every month since August 2007, with median and long waits, the share waiting 18 weeks or less, and how many pathways start and finish each month. It is updated monthly.
 
 ## What stands out
 
 - **The waiting list has tripled since 2010.** It stood at 7.4 million in October 2026, against a low of 2.3 million in January 2010 and a peak of 7.8 million in September 2023.
-- **Two thirds are seen within 18 weeks.** In October 2026, 66% of pathways had waited 18 weeks or less, against an NHS standard of 92%.
+- **Only two thirds have waited 18 weeks or less.** In October 2026, 66% of pathways on the list had waited 18 weeks or less, against an NHS standard of 92% (in force since April 2012).
 - **Year-long waits are far above pre-pandemic levels.** About 120,000 pathways had waited more than a year in October 2026, down from 436,000 in March 2021 but against about 1,800 in February 2020.
 - **Fewer people than pathways.** Some people wait for more than one treatment: NHS England estimates 6.3 million different people were waiting in October 2026.
 
@@ -15,7 +15,7 @@ Counts include NHS England's estimates for trusts that did not report, as in its
 
 ## Method and caveats
 
-The waiting list counts referral-to-treatment pathways for consultant-led care that have not yet started treatment at the end of the month. One person can have several pathways, so the list counts pathways, not people. Waits are measured from referral and are estimated from grouped data. The early months are not comparable with later ones in one respect: the 18-week target came in at the end of 2008, and year-long waits were far more common before it (580,000 in August 2007). Some changes affect the series: consultant-led sexual health services left it in April 2013, the 65, 78 and 104-week bands start in April 2021, and community services left it from February 2024, which lowered the list slightly.
+The waiting list counts referral-to-treatment pathways for consultant-led care that have not yet started treatment at the end of the month. One person can have several pathways, so the list counts pathways, not people. Waits are measured from referral and are estimated from grouped data. The early months are not comparable with later ones in one respect: the 18-week target came in at the end of 2008, and year-long waits were far more common before it (580,000 in August 2007). Some changes affect the series: consultant-led sexual health services left it in April 2013, the 65, 78 and 104-week bands start in April 2021, and community services left it from February 2024, which lowered the list by about 43,000. NHS England revises past months from time to time, usually every six months.
 
 ## Source and licence
 
