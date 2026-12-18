@@ -1,0 +1,177 @@
+{
+  "name": "nhs-waiting-list",
+  "title": "NHS England Hospital Waiting List, Monthly Since 2007",
+  "description": "England's hospital waiting list was 7.4 million in October 2026, three times its low of 2.3 million in January 2010 and only a little below its September 2023 peak of 7.8 million. Monthly referral-to-treatment waiting list since August 2007, with waiting times, long waits and the share seen within 18 weeks, from NHS England. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "NHS waiting list",
+    "NHS England waiting list monthly",
+    "referral to treatment RTT",
+    "hospital waiting times England",
+    "18 week target",
+    "52 week waits",
+    "NHS backlog",
+    "elective care waiting list",
+    "NHS waiting list since 2007",
+    "how long is the NHS waiting list"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. NHS England: \"You may use and re-use the information featured on this website ... free of charge in any format or medium, under the terms of the Open Government Licence.\"",
+      "path": "https://www.england.nhs.uk/terms-and-conditions/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHS England, Referral to Treatment (RTT) Waiting Times statistics: RTT overview time series including estimates for missing trusts",
+      "path": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 70,
+    "gate": {
+      "resources": {
+        "waiting-list": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 225
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "waiting-list",
+      "path": "data/waiting-list.csv",
+      "title": "NHS England referral-to-treatment waiting list and waiting times, monthly",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month (first day); the position at the end of the month."
+          },
+          {
+            "name": "waiting_list",
+            "type": "integer",
+            "description": "Incomplete referral-to-treatment pathways: people (counted once per pathway) still waiting to start consultant-led treatment (with NHS England's estimates for trusts that did not report)."
+          },
+          {
+            "name": "waiting_list_reported",
+            "type": "integer",
+            "description": "The same, as reported by trusts, without estimates for those that did not report."
+          },
+          {
+            "name": "median_wait_weeks",
+            "type": "number",
+            "description": "Median time waited so far, in weeks."
+          },
+          {
+            "name": "p92_wait_weeks",
+            "type": "number",
+            "description": "92nd percentile of time waited, in weeks (blank until February 2008, when NHS England gives only \"52+\")."
+          },
+          {
+            "name": "within_18_weeks",
+            "type": "integer",
+            "description": "Pathways waiting 18 weeks or less (with NHS England's estimates for trusts that did not report)."
+          },
+          {
+            "name": "share_within_18_weeks",
+            "type": "number",
+            "description": "Share of pathways waiting 18 weeks or less (0 to 1); the NHS constitution standard is 92% (with NHS England's estimates for trusts that did not report)."
+          },
+          {
+            "name": "over_18_weeks",
+            "type": "integer",
+            "description": "Pathways waiting more than 18 weeks (with NHS England's estimates for trusts that did not report)."
+          },
+          {
+            "name": "over_52_weeks",
+            "type": "integer",
+            "description": "Pathways waiting more than 52 weeks (with NHS England's estimates for trusts that did not report)."
+          },
+          {
+            "name": "over_65_weeks",
+            "type": "integer",
+            "description": "Pathways waiting more than 65 weeks (with NHS England's estimates for trusts that did not report), from April 2021."
+          },
+          {
+            "name": "over_78_weeks",
+            "type": "integer",
+            "description": "Pathways waiting more than 78 weeks (with NHS England's estimates for trusts that did not report), from April 2021."
+          },
+          {
+            "name": "over_104_weeks",
+            "type": "integer",
+            "description": "Pathways waiting more than 104 weeks (with NHS England's estimates for trusts that did not report), from April 2021."
+          },
+          {
+            "name": "unique_patients_estimate",
+            "type": "integer",
+            "description": "NHS England's estimate of the number of different people waiting (some people wait on more than one pathway), from the Waiting List Minimum Dataset, from September 2021."
+          },
+          {
+            "name": "new_pathways",
+            "type": "integer",
+            "description": "New referral-to-treatment periods (clock starts) in the month (with NHS England's estimates for trusts that did not report), from October 2015."
+          },
+          {
+            "name": "completed_pathways",
+            "type": "integer",
+            "description": "Pathways completed in the month (admitted and non-admitted) (with NHS England's estimates for trusts that did not report)."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "waiting-list",
+      "title": "England's hospital waiting list has tripled since 2010, to 7.4 million",
+      "description": "Referral-to-treatment pathways waiting to start treatment at the end of each month, England, August 2007 to the latest month, including NHS England's estimates for trusts that did not report.",
+      "resourceName": "waiting-list",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 48,
+        "dateFields": [
+          "date"
+        ],
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            8000000
+          ],
+          "label": "Waiting list (pathways)",
+          "tickFormat": "~s"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "waiting_list",
+            "stroke": "#111827",
+            "sort": "date",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}
